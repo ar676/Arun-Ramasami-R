@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational UX Evaluation</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+}
+
+.container {
+    width: 400px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+}
+
+.chat-box {
+    height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.message {
+    margin: 8px 0;
+}
+
+.user {
+    text-align: right;
+    color: blue;
+}
+
+.bot {
+    text-align: left;
+    color: green;
+}
+
+input {
+    width: 75%;
+    padding: 8px;
+}
+
+button {
+    padding: 8px;
+    cursor: pointer;
+}
+
+.rating span {
+    font-size: 25px;
+    cursor: pointer;
+    color: gray;
+}
+
+.rating span.active {
+    color: gold;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h3>Chatbot UX Evaluation</h3>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <input type="text" id="userInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+
+    <hr>
+
+    <h4>Rate Your Experience</h4>
+    <div class="rating" id="rating">
+        <span onclick="rate(1)">★</span>
+        <span onclick="rate(2)">★</span>
+        <span onclick="rate(3)">★</span>
+        <span onclick="rate(4)">★</span>
+        <span onclick="rate(5)">★</span>
+    </div>
+
+    <textarea id="feedback" placeholder="Write your feedback..."></textarea>
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+let startTime, endTime;
+let ratingValue = 0;
+
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let chatBox = document.getElementById("chatBox");
+
+    if (input.value.trim() === "") return;
+
+    let userMsg = `<div class="message user">${input.value}</div>`;
+    chatBox.innerHTML += userMsg;
+
+    startTime = new Date().getTime();
+
+    setTimeout(() => {
+        let botResponse = "This is a sample bot response.";
+        let botMsg = `<div class="message bot">${botResponse}</div>`;
+        chatBox.innerHTML += botMsg;
+
+        endTime = new Date().getTime();
+    }, 1000);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function rate(value) {
+    ratingValue = value;
+    let stars = document.querySelectorAll(".rating span");
+
+    stars.forEach((star, index) => {
+        star.classList.toggle("active", index < value);
+    });
+}
+
+function submitFeedback() {
+    let feedback = document.getElementById("feedback").value;
+    let responseTime = (endTime - startTime) / 1000;
+
+    document.getElementById("result").innerHTML =
+        `⭐ Rating: ${ratingValue}/5 <br>
+         ⏱ Response Time: ${responseTime}s <br>
+         💬 Feedback: ${feedback}`;
+}
+</script>
+
+</body>
+</html>
